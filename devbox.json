@@ -4,23 +4,26 @@
     "bun@latest",
     "flyway@latest",
     "nodejs_22@latest",
-    "postgresql_18@latest"
+    "postgresql_18@latest",
+    "codex@latest",
+    "bubblewrap@latest"
   ],
   "env": {
-    "PGHOST": "localhost",
-    "PGPORT": "5552",
-    "PGUSER": "user",
-    "PGPASSWORD": "password",
-    "PGDATABASE": "db",
+    "PGHOST":       "localhost",
+    "PGPORT":       "5552",
+    "PGUSER":       "user",
+    "PGPASSWORD":   "password",
+    "PGDATABASE":   "db",
     "DATABASE_URL": "postgres://user:password@localhost:5552/db"
   },
   "shell": {
     "scripts": {
-      "db:up": "docker compose up -d --wait postgres",
+      "db:up":      "docker compose up -d --wait postgres",
       "db:migrate": "flyway migrate",
-      "db:reset": "flyway clean migrate && psql -f db/seeds/dev.sql",
-      "dev": "bun run --hot src/index.tsx",
-      "lint": "bunx eslint src"
+      "db:reset":   "flyway clean migrate && psql -f db/seeds/dev.sql",
+      "dev":        "bun run --hot src/index.tsx",
+      "lint":       "bunx eslint src",
+      "codex":      "set -eu; AGENT_HOME=\"$HOME/.local/share/agent-sandbox\"; mkdir -p \"$AGENT_HOME\"; chmod 700 \"$AGENT_HOME\"; exec bwrap --unshare-all --share-net --die-with-parent --new-session --bind \"$PWD\" \"$PWD\" --ro-bind /nix/store /nix/store --ro-bind \"$PWD/.devbox/nix/profile/default\" /nix-profile --dir /home --dir /home/agent --bind \"$AGENT_HOME\" /home/agent --dir /bin --symlink /nix-profile/bin/bash /bin/sh --dir /etc --ro-bind /etc/resolv.conf /etc/resolv.conf --ro-bind /etc/hosts /etc/hosts --ro-bind /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt --setenv SSL_CERT_FILE /etc/ssl/certs/ca-certificates.crt --setenv NODE_EXTRA_CA_CERTS /etc/ssl/certs/ca-certificates.crt --setenv OPAM_SWITCH_PREFIX \"$PWD/_opam\" --setenv OCAMLPATH \"$PWD/_opam/lib\" --setenv CAML_LD_LIBRARY_PATH \"$PWD/_opam/lib/stublibs:$PWD/_opam/lib/ocaml/stublibs:$PWD/_opam/lib/ocaml\" --setenv OCAML_TOPLEVEL_PATH \"$PWD/_opam/lib/toplevel\" --proc /proc --dev /dev --tmpfs /tmp --tmpfs /run --chdir \"$PWD\" --setenv HOME /home/agent --setenv TMPDIR /tmp --setenv PATH \"$PWD/_opam/bin:/nix-profile/bin\" codex"
     }
   }
 }

@@ -1,6 +1,42 @@
 {
   "lockfile_version": "1",
   "packages": {
+    "bubblewrap@latest": {
+      "last_modified": "2026-10-02T22:55:44Z",
+      "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#bubblewrap",
+      "source": "devbox-search",
+      "version": "0.12.0",
+      "systems": {
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/b46hjzx912l10dvy1lgpkikmh0yinpa0-bubblewrap-0.12.0",
+              "default": true
+            },
+            {
+              "name": "dev",
+              "path": "/nix/store/p1adbrzqawgvly0xl3zhldxi8qivgfis-bubblewrap-0.12.0-dev"
+            }
+          ],
+          "store_path": "/nix/store/b46hjzx912l10dvy1lgpkikmh0yinpa0-bubblewrap-0.12.0"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/zri6pfys37ih88s5yckr47khz5zw1rzk-bubblewrap-0.12.0",
+              "default": true
+            },
+            {
+              "name": "dev",
+              "path": "/nix/store/0f0s8il3qc3q5vzk4dg7169sap701r10-bubblewrap-0.12.0-dev"
+            }
+          ],
+          "store_path": "/nix/store/zri6pfys37ih88s5yckr47khz5zw1rzk-bubblewrap-0.12.0"
+        }
+      }
+    },
     "bun@latest": {
       "last_modified": "2026-08-27T07:16:00Z",
       "resolved": "github:NixOS/nixpkgs/c27cdad491a991b11ed731760aa2ef8db0cb0410#bun",
@@ -46,6 +82,44 @@
             }
           ],
           "store_path": "/nix/store/gzh2rx2sjwra135my0jw3va49hm7z4vf-bun-1.3.13"
+        }
+      }
+    },
+    "codex@latest": {
+      "last_modified": "2026-10-08T19:21:32Z",
+      "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#codex",
+      "source": "devbox-search",
+      "version": "0.161.0",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/gfigf40x104bxj485jwflb6bg8gc8mls-codex-0.161.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/gfigf40x104bxj485jwflb6bg8gc8mls-codex-0.161.0"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/qcwpjs8z8grj5hk9bk4x5iv85q595c2j-codex-0.161.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/qcwpjs8z8grj5hk9bk4x5iv85q595c2j-codex-0.161.0"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/x83jfii8339k38mbpbbkidnxdfijj8c9-codex-0.161.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/x83jfii8339k38mbpbbkidnxdfijj8c9-codex-0.161.0"
         }
       }
     },
