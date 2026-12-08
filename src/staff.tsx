@@ -4,6 +4,7 @@ import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import { createMiddleware } from "hono/factory";
 import { sql } from "./db";
 import { Layout } from "./layout";
+import QRCode from "qrcode";
 
 export type StaffEnv = { Variables: { staffSessionExpiresAt: number } };
 const sessionCookie = "staff_session";
@@ -130,11 +131,28 @@ staffRoutes.get("/", async (c) => {
         where id = any(${session.shopIds}::uuid[]) and status = 'active'
         order by shops.name
     `;
+  const shopsWithQr = await Promise.all(
+    shops.map(async (shop) => {
+      const url = new URL(`http://localhost:3000/s/${shop.id}`).href;
+      return {
+        ...shop,
+        url,
+      qrCode: await QRCode.toDataURL(url),
+      }
+    })
+    );
     return c.html(
         <Layout title="Negozi">
             <h2>I tuoi negozi</h2>
-            {shops.length === 0 ? <p>Nessun negozio assegnato.</p> : (
-                <ul>{shops.map((shop) => <li><a href={`/shop/${shop.id}/deliveries`}>{shop.name}</a></li>)}</ul>
+            {shopsWithQr.length === 0 ? <p>Nessun negozio assegnato.</p> : (
+                <table>{
+            shopsWithQr.map((shop) => (
+              <tr>
+              <td><a href={`/shop/${shop.id}/deliveries`}>{shop.name}</a></td>
+              <td><img src={shop.qrCode}/></td>
+              </tr>
+            ))
+          }</table>
             )}
             <form method="post" action="/staff/logout"><button type="submit">Esci</button></form>
         </Layout>,

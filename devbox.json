@@ -6,7 +6,14 @@
     "nodejs_22@latest",
     "postgresql_18@latest",
     "codex@latest",
-    "bubblewrap@latest"
+    "bubblewrap@latest",
+    "bash@latest",
+    "coreutils@latest",
+    "gnugrep@latest",
+    "which@latest",
+    "gawk@latest",
+    "diffutils@latest",
+    "findutils@latest"
   ],
   "env": {
     "PGHOST":       "localhost",
@@ -14,6 +21,7 @@
     "PGUSER":       "user",
     "PGPASSWORD":   "password",
     "PGDATABASE":   "db",
+    "AUTH_SECRET":   "DEMO-AUTH-SECRET-1234567890-1234567890",
     "DATABASE_URL": "postgres://user:password@localhost:5552/db"
   },
   "shell": {

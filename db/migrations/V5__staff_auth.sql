@@ -9,9 +9,3 @@ create table shop_staff (
     shop_id uuid not null references shops(id) on delete cascade,
     primary key (staff_id, shop_id)
 );
-
-create table staff_sessions (
-    token_hash text primary key,
-    staff_id uuid not null references staff_users(id) on delete cascade,
-    expires_at timestamptz not null
-);
